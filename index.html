@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>PropinTip_Prueba</title>
+  <!-- Font Nunito -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap">
+  <!-- Font Poppins -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap">
+
+  <style>
+    @keyframes aparecer {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    :root {
+        color-scheme: light dark;
+        --fondo: rgb(255, 236, 187);
+        --texto: rgb(0, 30, 0);
+        --boton: rgb(165, 222, 75);
+        --texto-boton: rgb(0, 30, 0);
+        --hover-boton: rgb(167, 252, 167);
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --fondo: rgb(20, 35, 25);
+            --texto: rgb(255, 236, 187);
+            --boton: rgb(255, 217, 49);
+            --texto-boton: rgb(20, 35, 25);
+            --hover-boton: rgb(255, 246, 127);
+        }
+    }
+
+    h1, h2, p, a {
+        animation: aparecer 0.6s ease-out backwards;
+    }
+
+    body {
+        background-color: var(--fondo);
+        color: var(--texto);
+        font-family: 'Nunito', sans-serif;
+        font-size: 18px;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        color: var(--texto);
+        text-align: center;
+        font-size: 32px;
+        animation-delay: 0s;
+    }
+
+    h2 {
+        color: var(--texto);
+        text-align: center;
+        font-size: 30px;
+        animation-delay: 0.2s;
+    }
+
+    p {
+        color: var(--texto);
+        text-align: center;
+        animation-delay: 0.4s;
+    }
+
+    a {
+        display: block;
+        border: 2px solid var(--texto-boton);
+        background-color: var(--boton);
+        color: var(--texto-boton);
+        text-decoration: none;
+        padding: 15px;
+        margin: 12px;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 22px;
+    }
+
+    a:hover {
+        background-color: var(--hover-boton);
+    }
+    a:active {
+        transform: scale(0.90);
+        transition: transform 0.1s;
+    }
+
+    a:nth-of-type(1) { animation-delay: 0.6s; }
+    a:nth-of-type(2) { animation-delay: 0.7s; }
+    a:nth-of-type(3) { animation-delay: 0.8s; }
+    a:nth-of-type(4) { animation-delay: 0.9s; }
+</style>
+</head>
+<body>
+    <h1>PROPIN TIP</h1>
+    <h2 id="titulo">Propina para [JUAN]</h2>
+    <p id="mensaje1">Si le ha gustado el servicio, de manera voluntaria, puede dejar una propina para [Juan]</p>
+    <a id="boton2" href="#">2 €</a>
+    <a id="boton3_5" href="#">3,50 €</a>
+    <a id="boton5" href="#">5 €</a>
+    <a id="botonP" href="#">¡Personalice su propina!</a>
+    <p>¡Gracias y esperamos que haya disfrutado del servicio!</p>
+    <p>(Aquí también avisaria de que yo me llevo el x% para que los clientes lo sepan)</p>
+    <script>
+        const parametros = new URLSearchParams(window.location.search);
+        const id = parametros.get("c");
+        const camareros = {
+            juan: { nombre: "Juan", enlace2: "https://buy.stripe.com/test_9B600jaqIfNh6omami00000", enlace3_5: "https://buy.stripe.com/test_bJe9AT1Uc8kPh30ami00001", enlace5: "https://buy.stripe.com/test_7sYdR97ew1WrfYWfGC00002", enlaceP: "https://buy.stripe.com/test_9B67sL2Yg7gL4ge51Y00003" },
+            mateo: { nombre: "Mateo", enlace2: "https://buy.stripe.com/test_9B600jaqIfNh6omami00000", enlace3_5: "https://buy.stripe.com/test_bJe9AT1Uc8kPh30ami00001", enlace5: "https://buy.stripe.com/test_7sYdR97ew1WrfYWfGC00002", enlaceP: "https://buy.stripe.com/test_9B67sL2Yg7gL4ge51Y00003" }
+        };
+        const camarero = camareros[id];
+        if (camarero) {
+            document.getElementById("titulo").textContent = `Propina para ${camarero.nombre}`
+            document.getElementById("mensaje1").textContent = `Si le ha gustado el servicio, de manera voluntaria, puede dejar una propina para ${camarero.nombre}`
+            document.getElementById("boton2").href = camarero.enlace2;
+            document.getElementById("boton3_5").href = camarero.enlace3_5;
+            document.getElementById("boton5").href = camarero.enlace5;
+            document.getElementById("botonP").href = camarero.enlaceP;
+        }
+        else {
+            document.getElementById("titulo").textContent = "USUARIO O TARJETA INACTIVO"
+            document.getElementById("mensaje1").textContent = "Comuniquese con el camarero para más información"
+            document.getElementById("boton2").style.display = "none";
+            document.getElementById("boton3_5").style.display = "none";
+            document.getElementById("boton5").style.display = "none";
+            document.getElementById("botonP").style.display = "none";
+        }
+    </script>
+</body>
+</html>
