@@ -17,20 +17,20 @@
     }
     :root {
         color-scheme: light dark;
-        --fondo: rgb(255, 236, 187);
-        --texto: rgb(0, 30, 0);
-        --boton: rgb(165, 222, 75);
-        --texto-boton: rgb(0, 30, 0);
-        --hover-boton: rgb(167, 252, 167);
+        --fondo: rgb(#fafafa);
+        --texto: rgb(#1f1f1f);
+        --boton: rgb(196, 190, 169);
+        --texto-boton: rgb(#1f1f1f);
+        --hover-boton: rgb(192, 192, 192);
     }
 
     @media (prefers-color-scheme: dark) {
         :root {
-            --fondo: rgb(20, 35, 25);
-            --texto: rgb(255, 236, 187);
-            --boton: rgb(255, 217, 49);
-            --texto-boton: rgb(20, 35, 25);
-            --hover-boton: rgb(255, 246, 127);
+            --fondo: rgb(#1f1f1f);
+            --texto: rgb(#fafafa);
+            --boton: rgb(77, 77, 77);
+            --texto-boton: rgb(#eeeeee);
+            --hover-boton: rgb(100, 100, 100);
         }
     }
 
@@ -45,6 +45,7 @@
         font-size: 18px;
         max-width: 500px;
         margin: 0 auto;
+        padding: 0 24px;
     }
 
     h1 {
@@ -61,10 +62,17 @@
         animation-delay: 0.2s;
     }
 
-    p {
+    h3 {
         color: var(--texto);
         text-align: center;
         animation-delay: 0.4s;
+    }
+
+    p {
+        color: var(--texto);
+        text-align: center;
+        font-size: 8px;
+        animation-delay: 0.6s;
     }
 
     a {
@@ -88,22 +96,22 @@
         transition: transform 0.1s;
     }
 
-    a:nth-of-type(1) { animation-delay: 0.6s; }
-    a:nth-of-type(2) { animation-delay: 0.7s; }
-    a:nth-of-type(3) { animation-delay: 0.8s; }
-    a:nth-of-type(4) { animation-delay: 0.9s; }
+    a:nth-of-type(1) { animation-delay: 0.7s; }
+    a:nth-of-type(2) { animation-delay: 0.8s; }
+    a:nth-of-type(3) { animation-delay: 0.9s; }
+    a:nth-of-type(4) { animation-delay: 1.0s; }
 </style>
 </head>
 <body>
     <h1>PROPIN TIP</h1>
     <h2 id="titulo">Propina para [JUAN]</h2>
-    <p id="mensaje1">Si le ha gustado el servicio, de manera voluntaria, puede dejar una propina para [Juan]</p>
+    <h3 id="mensaje1">Si le ha gustado el servicio, de manera voluntaria, puede dejar una propina para [Juan]</h3>
     <a id="boton2" href="#">2 €</a>
     <a id="boton3_5" href="#">3,50 €</a>
     <a id="boton5" href="#">5 €</a>
     <a id="botonP" href="#">¡Personalice su propina!</a>
-    <p>¡Gracias y esperamos que haya disfrutado del servicio!</p>
-    <p>(Aquí también avisaria de que yo me llevo el x% para que los clientes lo sepan)</p>
+    <h3>¡Gracias y esperamos que haya disfrutado del servicio!</h3>
+    <p>El equipo de PropinTip se lleva un 5% del importe de la propina como pago del servicio</p>
     <script>
         const parametros = new URLSearchParams(window.location.search);
         const id = parametros.get("c");
